@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06301f" />
+<title>White Elephant — Jacob Francis Way Edition 🐘</title>
+<meta property="og:title" content="🐘 White Elephant — Jacob Francis Way" />
+<meta property="og:description" content="Gift lao, chheeno, hasao! Christmas party game hosted by Aarushi & Rahul Mittal." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐘%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   White Elephant — Jacob Francis Way Edition
+   Self-contained: no framework, no icon fonts. Fonts are optional
+   (falls back to system rounded fonts if offline).
+   ============================================================ */
+:root{
+  --gold:#ffca45; --gold2:#f4b41a; --red:#c9234a; --red2:#9f1239; --cream:#fff9ee;
+  --card:#0f4a38; --ice:#9fe0ff; --mint:#5eead4; --purple:#8b5cf6;
+  --radius:22px; --shadow:0 16px 36px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+html.tv{font-size:20px}
+body{
+  margin:0;min-height:100vh;color:var(--cream);overflow-x:hidden;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:
+    radial-gradient(1100px 560px at 50% -8%,rgba(255,202,69,.16),transparent 62%),
+    radial-gradient(800px 520px at 102% 18%,rgba(201,35,74,.24),transparent 60%),
+    radial-gradient(900px 600px at -4% 82%,rgba(24,120,90,.38),transparent 60%),
+    linear-gradient(180deg,#06301f 0%,#04231a 55%,#021410 100%);
+  background-attachment:fixed;
+}
+.display,h1,h2,h3,h4,.btn,.pill,.avatar{font-family:'Fredoka','Baloo 2','Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit}
+.hidden{display:none!important}
+b,strong{font-weight:800}
+
+/* ---------- decorations ---------- */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-24px;color:rgba(255,249,238,.28);animation:fall linear infinite;user-select:none}
+@keyframes fall{0%{transform:translateY(-8vh) rotate(0)}100%{transform:translateY(112vh) rotate(360deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(3,26,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,202,69,.35);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.lights{position:relative;height:22px;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:rgba(255,255,255,.18)}
+.bulb{position:absolute;top:4px;width:10px;height:15px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.05)}}
+.top-in{max-width:1280px;margin:0 auto;padding:.55rem 1rem .7rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.brand{display:flex;align-items:center;gap:.65rem;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+.brand-logo{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-size:1.65rem;background:linear-gradient(135deg,var(--red),#e11d48);border:2px solid var(--gold);box-shadow:0 0 22px rgba(255,202,69,.35);transition:transform .2s}
+.brand:hover .brand-logo{transform:rotate(-8deg) scale(1.06)}
+.brand b{display:block;font-size:1.2rem;color:var(--gold);line-height:1.05;letter-spacing:.02em}
+.brand small{display:block;font-size:.72rem;color:rgba(255,249,238,.72);font-weight:600}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,202,69,.4)}
+.seg button{border:0;background:none;cursor:pointer;padding:.42rem .75rem;border-radius:10px;font-weight:800;font-size:.8rem;color:rgba(255,249,238,.75);transition:.15s}
+.seg button.on{background:var(--gold);color:#2a1a00;box-shadow:0 2px 10px rgba(255,202,69,.5)}
+.modechip{cursor:pointer;border:1px solid rgba(255,249,238,.25);background:rgba(255,255,255,.08);padding:.46rem .8rem;border-radius:14px;font-weight:800;font-size:.8rem;transition:.15s}
+.modechip:hover{background:rgba(255,255,255,.16)}
+.modechip.masala{background:linear-gradient(135deg,rgba(225,29,72,.55),rgba(244,180,26,.35));border-color:rgba(255,202,69,.7)}
+.nav{display:flex;gap:.3rem;flex-wrap:wrap}
+.nav button{border:0;cursor:pointer;padding:.45rem .75rem;border-radius:12px;font-weight:700;font-size:.82rem;background:rgba(255,255,255,.07);color:rgba(255,249,238,.85);transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.15)}
+.nav button.on{background:var(--gold);color:#2a1a00}
+.tools{display:flex;gap:.35rem}
+.tool{border:1px solid rgba(255,249,238,.2);background:rgba(255,255,255,.08);cursor:pointer;border-radius:12px;padding:.42rem .65rem;font-size:.9rem;font-weight:700;transition:.15s}
+.tool:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.tool:disabled{opacity:.35;cursor:not-allowed}
+.tool.gold{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
+.tool.red{background:rgba(201,35,74,.7)}
+html.tv .tv-hide{display:none!important}
+
+main{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.screen:not(.on){display:none!important}
+.screen.on{animation:rise .35s ease-out}
+.screen.on:not(.stack){display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- generic UI ---------- */
+.card{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),var(--card);border:1px solid rgba(255,202,69,.28);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:999px;font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;background:rgba(255,202,69,.14);border:1px solid rgba(255,202,69,.45);color:var(--gold)}
+.pill.hot{background:var(--red);border-color:#fda4af;color:#fff;animation:pulse 1s ease-in-out infinite alternate}
+.pill.cool{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:var(--cream)}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+.btn{appearance:none;border:0;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.1;border-radius:16px;padding:.8rem 1.2rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;color:var(--cream);transition:transform .14s,filter .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#f59e0b);color:#2a1a00;box-shadow:0 10px 26px -8px rgba(244,180,26,.7),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-red{background:linear-gradient(135deg,#e11d48,#9f1239);box-shadow:0 10px 26px -8px rgba(225,29,72,.7),inset 0 -3px 0 rgba(0,0,0,.2)}
+.btn-green{background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 10px 26px -8px rgba(16,185,129,.6),inset 0 -3px 0 rgba(0,0,0,.2)}
+.btn-ghost{background:rgba(255,255,255,.09);border:1px solid rgba(255,249,238,.22)}
+.btn-lg{font-size:clamp(1.15rem,2.6vw,1.7rem);padding:1.1rem 1.4rem;border-radius:22px}
+.btn-sm{font-size:.82rem;padding:.5rem .8rem;border-radius:12px}
+.btn-block{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.center{text-align:center}
+.muted{color:rgba(255,249,238,.72)}
+.h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:700;line-height:1.1}
+.avatar{width:var(--s,44px);height:var(--s,44px);flex:none;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;font-size:calc(var(--s,44px)*.46);color:#1d1200;background:var(--g);border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+input[type=text],select{width:100%;padding:.85rem 1rem;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,202,69,.45);color:var(--cream);font:inherit;font-size:1rem}
+input[type=text]::placeholder{color:rgba(255,249,238,.4)}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+select option{background:#06301f;color:var(--cream)}
+
+/* ---------- welcome ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(1.4rem,4vw,3rem);border:2px solid rgba(255,202,69,.55);background:radial-gradient(600px 300px at 50% 0,rgba(255,202,69,.18),transparent 70%),linear-gradient(135deg,#104e3b 0%,#0b3d2e 50%,#3a0d19 100%)}
+.stage{position:relative;width:230px;height:230px;margin:.2rem auto 1rem}
+.stage .ele{position:absolute;inset:0;display:grid;place-items:center;font-size:6.2rem;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.orbit{position:absolute;inset:0;animation:spin 20s linear infinite}
+.orbit span{position:absolute;top:50%;left:50%;margin:-.9rem 0 0 -.9rem;font-size:1.8rem;transform:rotate(calc(var(--i)*60deg)) translateX(108px) rotate(calc(var(--i)*-60deg))}
+.orbit em{display:block;font-style:normal;animation:spin 20s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h2{font-size:clamp(2rem,6.5vw,4.4rem);font-weight:700;line-height:1.05;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:clamp(1.05rem,2.4vw,1.5rem);color:var(--gold);margin:.5rem 0 .9rem;font-weight:600}
+.hero p.lead{max-width:44rem;margin:0 auto 1rem;font-size:clamp(.95rem,1.8vw,1.15rem);line-height:1.55;color:rgba(255,249,238,.92)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1rem 0 1.4rem}
+.chip{padding:.5rem .95rem;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,202,69,.5);font-weight:700;font-size:.95rem}
+.steps{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.step{position:relative;border-radius:20px;padding:1.1rem .9rem .9rem;text-align:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,202,69,.3)}
+.step .n{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1a00;font-family:Fredoka;font-weight:700;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.step .ico{font-size:2.2rem;margin:.3rem 0}
+.step h4{color:var(--gold);font-size:1.1rem;margin-bottom:.25rem}
+.step p{font-size:.86rem;line-height:1.45;color:rgba(255,249,238,.85)}
+.two{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.mode{display:flex;gap:1rem;align-items:flex-start;border-radius:20px;padding:1.1rem}
+.mode .ico{font-size:2.4rem}
+.mode.masala{background:linear-gradient(135deg,rgba(201,35,74,.35),rgba(0,0,0,.25));border:2px solid rgba(251,113,133,.6)}
+.mode.classic{background:rgba(0,0,0,.3);border:2px solid rgba(110,231,183,.45)}
+.mode h4{font-size:1.2rem;margin-bottom:.2rem}
+.mode p{font-size:.9rem;line-height:1.5;color:rgba(255,249,238,.88)}
+.slices{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.slice{display:flex;gap:.7rem;align-items:center;padding:.7rem .85rem;border-radius:16px;background:rgba(0,0,0,.3);border-left:6px solid var(--c)}
+.slice .e{font-size:1.9rem}
+.slice b{display:block;font-family:Fredoka;font-size:1rem}
+.slice small{display:block;font-size:.78rem;line-height:1.35;color:rgba(255,249,238,.8)}
+.niyam{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+.niyam li{display:flex;gap:.7rem;align-items:center;padding:.65rem .9rem;border-radius:14px;background:rgba(0,0,0,.25);font-weight:600;font-size:.95rem}
+.niyam li span{font-size:1.4rem}
+.stack{display:grid;gap:1.2rem}
+
+/* ---------- setup ---------- */
+.setup-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-end}
+.addrow{display:flex;gap:.7rem;flex-wrap:wrap}
+.addrow input{flex:1;min-width:220px}
+.players{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.pl{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),var(--card);border:1px solid rgba(255,202,69,.3);animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+.pl .num{font-family:Fredoka;font-weight:700;color:var(--gold);font-size:.85rem;opacity:.9}
+.pl b{font-family:Fredoka;font-size:1.2rem;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .x{border:0;background:rgba(201,35,74,.35);color:var(--cream);width:30px;height:30px;border-radius:10px;cursor:pointer}
+.pl .x:hover{background:var(--red)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.startbar{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#104e3b,#3a0d19);border:2px solid rgba(255,202,69,.5)}
+.empty{grid-column:1/-1;padding:2rem;text-align:center;border:2px dashed rgba(255,202,69,.35);border-radius:22px;color:rgba(255,249,238,.65)}
+
+/* ---------- board ---------- */
+.turn{background:radial-gradient(500px 200px at 15% 0,rgba(255,202,69,.2),transparent 70%),linear-gradient(120deg,#104e3b 0%,#127058 45%,#4a0f22 100%);border:2px solid rgba(255,202,69,.7);box-shadow:0 0 40px rgba(255,202,69,.22),var(--shadow);display:grid;gap:1rem}
+.turn-main{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.turn-main .avatar{animation:bob 3.5s ease-in-out infinite}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--gold)}
+.turn-name{font-size:clamp(2.4rem,8vw,5.8rem);font-weight:700;line-height:1;text-shadow:0 5px 0 rgba(0,0,0,.28)}
+.next{margin-top:.4rem;color:rgba(255,249,238,.85)}
+.next b{color:var(--gold)}
+.order{display:flex;gap:.7rem;overflow-x:auto;padding:.6rem .2rem .3rem}
+.ord{position:relative;flex:none;width:68px;text-align:center;opacity:.6;transition:.25s}
+.ord small{display:block;margin-top:.2rem;font-size:.7rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord .has{position:absolute;top:-8px;right:2px;font-size:1.15rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.ord.now{opacity:1;transform:translateY(-4px) scale(1.12)}
+.ord.now .avatar{box-shadow:0 0 0 4px var(--gold),0 0 26px rgba(255,202,69,.85)}
+.ord.hot .avatar{box-shadow:0 0 0 4px #fb7185,0 0 26px rgba(251,113,133,.9)}
+.ord.done{opacity:.85}
+.ticker{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border-radius:16px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);min-height:3.2rem}
+.ticker .live{flex:none;background:var(--red);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.12em;padding:.22rem .5rem;border-radius:8px;animation:pulse .9s ease-in-out infinite alternate}
+.ticker .tk{font-weight:600;font-size:clamp(.92rem,1.8vw,1.15rem);line-height:1.35}
+.ticker.pop .tk{animation:rise .4s ease-out}
+.actions{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.turn-tools{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center}
+.board-cols{display:grid;gap:1.2rem;grid-template-columns:1fr;margin-top:1.4rem}
+@media(min-width:1000px){.board-cols{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);align-items:start}}
+.sec-title{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.sec-title h3{font-size:clamp(1.4rem,3vw,2rem)}
+.gifts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.gift{position:relative;overflow:hidden;border-radius:24px;padding:1rem;display:grid;gap:.75rem;background:linear-gradient(170deg,var(--g1),var(--g2));border:2px solid rgba(255,202,69,.45);box-shadow:var(--shadow)}
+.gift::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:22px;margin-left:-11px;background:linear-gradient(180deg,rgba(255,202,69,.22),rgba(255,202,69,.08));pointer-events:none}
+.gift>*{position:relative}
+.gift-top{display:flex;align-items:center;gap:.7rem}
+.gift-emoji{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+.gift-title{flex:1;font-size:1.25rem;font-weight:600;line-height:1.15;word-break:break-word}
+.stat{flex:none;font-family:Fredoka;font-weight:700;font-size:.8rem;padding:.25rem .6rem;border-radius:999px;background:rgba(255,202,69,.2);border:1px solid rgba(255,202,69,.5);color:var(--gold)}
+.stat.ice{background:rgba(159,224,255,.2);border-color:var(--ice);color:var(--ice)}
+.holder{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;border-radius:16px;background:rgba(0,0,0,.28)}
+.holder small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,249,238,.65)}
+.holder b{font-family:Fredoka;font-size:1.1rem;font-weight:600}
+.gift-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,249,238,.75);gap:.5rem}
+.flames span{font-size:1.15rem;filter:grayscale(1) opacity(.3);transition:.3s}
+.flames span.on{filter:none;animation:pulse .8s ease-in-out infinite alternate}
+.gift.locked{border-color:var(--ice);background:linear-gradient(170deg,#14506b,#0a2a3d);box-shadow:0 0 0 2px rgba(159,224,255,.2),0 0 34px rgba(159,224,255,.3)}
+.gift.locked::after{content:"❄";position:absolute;right:-8px;bottom:-26px;font-size:7rem;color:rgba(159,224,255,.13);pointer-events:none}
+.lockbar{text-align:center;padding:.6rem;border-radius:14px;font-family:Fredoka;font-weight:600;letter-spacing:.04em;background:rgba(159,224,255,.15);border:1px solid rgba(159,224,255,.5);color:var(--ice)}
+.gift.flash{animation:giftIn .9s cubic-bezier(.2,1.5,.4,1)}
+.gift.shake{animation:shake .6s}
+@keyframes giftIn{0%{transform:scale(.4) rotate(-8deg);opacity:0;filter:brightness(2.4)}60%{transform:scale(1.07) rotate(2deg);opacity:1}100%{transform:none;filter:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-2deg)}40%{transform:translateX(9px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.log li{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .7rem;border-radius:14px;background:rgba(0,0,0,.28);font-size:.88rem;line-height:1.4;font-weight:600}
+.log li:first-child{background:rgba(255,202,69,.14);border:1px solid rgba(255,202,69,.4)}
+.log .i{font-size:1.2rem;line-height:1}
+.logempty{color:rgba(255,249,238,.6);font-size:.9rem;padding:.4rem}
+.sticky-col{position:sticky;top:96px}
+
+/* ---------- finale ---------- */
+.finale-hero{text-align:center;padding:clamp(1.4rem,4vw,2.6rem);border:2px solid var(--gold);background:radial-gradient(500px 240px at 50% 0,rgba(255,202,69,.25),transparent 70%),linear-gradient(135deg,#3a0d19,#0b3d2e 55%,#104e3b);box-shadow:0 0 50px rgba(255,202,69,.25),var(--shadow)}
+.finale-hero .big{font-size:4rem;animation:bob 2.5s ease-in-out infinite}
+.awards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.award{text-align:center;padding:1.1rem;border-radius:22px;background:linear-gradient(160deg,rgba(255,202,69,.14),rgba(0,0,0,.2));border:1px solid rgba(255,202,69,.45);animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.award .e{font-size:2.6rem}
+.award small{display:block;text-transform:uppercase;letter-spacing:.1em;font-weight:800;font-size:.7rem;color:var(--gold);margin-top:.2rem}
+.award b{display:block;font-family:Fredoka;font-size:1.45rem;font-weight:700;margin:.15rem 0}
+.award span{font-size:.82rem;color:rgba(255,249,238,.78)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{padding:.7rem;text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(255,202,69,.35)}
+td{padding:.75rem .7rem;border-bottom:1px solid rgba(255,255,255,.08)}
+td.giver{transition:filter .5s}
+td.giver.blur{filter:blur(7px);user-select:none}
+.tag{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800}
+.tag.l{background:rgba(159,224,255,.2);color:var(--ice)}
+.tag.o{background:rgba(110,231,183,.2);color:#6ee7b7}
+
+/* ---------- modals ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);overflow-y:auto}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:520px;margin:auto;border-radius:28px;padding:1.4rem;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),#0f4a38;border:2px solid var(--gold);box-shadow:0 30px 70px rgba(0,0,0,.6);animation:sheetIn .3s cubic-bezier(.2,1.3,.4,1);display:grid;gap:1rem}
+.sheet.wide{max-width:760px}
+.sheet.red{border-color:#fb7185}
+.sheet.purple{border-color:#a78bfa}
+@keyframes sheetIn{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.sheet-head h3{font-size:1.6rem;color:var(--gold)}
+.sheet-head small{display:block;margin-top:.15rem;color:rgba(255,249,238,.75);font-size:.85rem}
+.x-btn{border:0;cursor:pointer;width:36px;height:36px;border-radius:12px;font-size:1.5rem;line-height:1;background:rgba(0,0,0,.35);color:var(--cream)}
+.x-btn:hover{background:var(--red)}
+label.lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.35rem}
+.suggest{display:flex;flex-wrap:wrap;gap:.45rem}
+.suggest button{border:1px solid rgba(255,202,69,.4);background:rgba(0,0,0,.3);border-radius:999px;padding:.4rem .75rem;cursor:pointer;font-weight:700;font-size:.82rem}
+.suggest button:hover{background:rgba(255,202,69,.25)}
+.bigemoji{font-size:4.2rem;animation:bob 2.2s ease-in-out infinite}
+.prompt{padding:1rem;border-radius:18px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,202,69,.55);font-weight:700;font-size:1.1rem;line-height:1.45}
+.timer{font-family:Fredoka;font-weight:700;font-size:clamp(3.2rem,12vw,5.4rem);line-height:1;color:var(--gold)}
+.timer.urgent{animation:pulse .5s ease-in-out infinite alternate;color:#fb7185}
+.bar{height:12px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),#fb7185);transition:width 1s linear}
+.setrow{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-radius:18px;background:rgba(0,0,0,.28);cursor:pointer}
+.setrow b{display:block;font-family:Fredoka;font-size:1.1rem}
+.setrow small{display:block;font-size:.8rem;line-height:1.35;color:rgba(255,249,238,.75);margin-top:.15rem}
+input.sw{appearance:none;flex:none;width:56px;height:32px;border-radius:99px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;transition:.2s;border:1px solid rgba(255,255,255,.3)}
+input.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+input.sw:checked{background:var(--gold)}
+input.sw:checked::after{left:27px}
+
+/* wheel */
+.wheelwrap{position:relative;display:grid;place-items:center}
+#wheel{width:min(80vw,340px);height:min(80vw,340px);border-radius:50%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--gold);filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
+.verdict{border-radius:22px;padding:1.1rem;background:rgba(0,0,0,.4);border:1px solid rgba(255,202,69,.4);display:grid;gap:.6rem;text-align:center}
+.verdict .e{font-size:3.6rem}
+.verdict h4{font-size:1.6rem;color:var(--gold)}
+
+/* draw overlay */
+.drawstage{min-height:300px;display:grid;place-items:center;text-align:center;cursor:pointer;padding:1rem;border-radius:24px;background:radial-gradient(260px 200px at 50% 40%,rgba(255,202,69,.22),transparent 70%),rgba(0,0,0,.3)}
+.drawstage .inner{animation:giftIn .7s cubic-bezier(.2,1.5,.4,1)}
+.draw-num{font-family:Fredoka;font-weight:700;font-size:clamp(3rem,10vw,5rem);color:var(--gold);line-height:1}
+.draw-name{font-family:Fredoka;font-weight:700;font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin-top:.5rem}
+.draw-list{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.draw-list .chip{font-size:.82rem;padding:.3rem .65rem;animation:pop .3s both}
+
+/* chai */
+.cup{position:relative;font-size:5rem;display:inline-block}
+.steam{position:absolute;top:-14px;font-size:1.6rem;opacity:0;animation:steam 2.4s ease-in-out infinite}
+.steam:nth-child(2){left:12px;animation-delay:.5s}
+.steam:nth-child(3){left:42px;animation-delay:1.1s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-34px) scale(1.4)}}
+
+/* toasts */
+.toasts{position:fixed;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:.55rem;align-items:center;width:min(94vw,640px);pointer-events:none}
+.toast{padding:.85rem 1.2rem;border-radius:18px;font-weight:700;font-size:clamp(.95rem,1.9vw,1.2rem);line-height:1.35;text-align:center;background:#06261c;color:var(--gold);border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.6);animation:toastIn .4s cubic-bezier(.2,1.4,.4,1)}
+.toast.warn{background:var(--red2);color:var(--cream);border-color:#fda4af}
+.toast.info{background:#0c4a6e;color:var(--cream);border-color:#7dd3fc}
+.toast.out{opacity:0;transform:translateY(10px);transition:.4s}
+@keyframes toastIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+
+@media(max-width:640px){
+  .brand small{display:none}
+  .top-in{padding:.4rem .6rem .6rem}
+  .nav button{padding:.4rem .55rem;font-size:.75rem}
+  .sticky-col{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+
+<body>
+<div class="snow" id="snow"></div>
+<canvas id="fx"></canvas>
+<div class="toasts" id="toasts"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="top">
+  <div class="lights" id="lights"></div>
+  <div class="top-in">
+    <button class="brand" data-act="screen" data-s="welcome" title="Home">
+      <span class="brand-logo">🐘</span>
+      <span><b class="display">White Elephant</b><small>Jacob Francis Way • Aarushi &amp; Rahul Mittal</small></span>
+    </button>
+
+    <div class="seg" id="poolseg">
+      <button id="pool-adults" data-act="pool" data-p="adults">Adults $20</button>
+      <button id="pool-kids" data-act="pool" data-p="kids">Kids $10</button>
+    </div>
+
+    <button class="modechip" id="modechip" data-act="settings" title="Twists on/off"></button>
+
+    <nav class="nav tv-hide" id="nav">
+      <button data-act="screen" data-s="welcome">Khel Kya Hai?</button>
+      <button data-act="screen" data-s="setup">Players</button>
+      <button data-act="screen" data-s="board">Live Board</button>
+      <button data-act="screen" data-s="finale">Finale</button>
+    </nav>
+
+    <div class="tools">
+      <button class="tool gold" data-act="rules">❓ Rules</button>
+      <button class="tool" id="soundbtn" data-act="sound" title="Sound">🔊</button>
+      <button class="tool" data-act="tv" title="TV mode (bigger text + fullscreen)">📺</button>
+      <button class="tool tv-hide" id="undobtn" data-act="undo" title="Undo last action" disabled>↩️</button>
+      <button class="tool red tv-hide" data-act="resetask" title="Reset this pool">🗑️</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== WELCOME ==================== -->
+<section id="screen-welcome" class="screen stack">
+  <div class="card hero">
+    <span class="pill">✨ Jacob Francis Way Christmas Special ✨</span>
+    <div class="stage">
+      <div class="orbit">
+        <span style="--i:0"><em>🎁</em></span><span style="--i:1"><em>🪔</em></span><span style="--i:2"><em>⭐</em></span>
+        <span style="--i:3"><em>🎄</em></span><span style="--i:4"><em>🍪</em></span><span style="--i:5"><em>🧣</em></span>
+      </div>
+      <div class="ele">🐘</div>
+    </div>
+    <h2 class="display">White Elephant<br /><em>Gift Chheen-Jhapti</em></h2>
+    <p class="sub">Hosted by Aarushi &amp; Rahul Mittal 🎁</p>
+    <p class="lead">
+      Purane, extra ya unused festive gifts ko naya ghar do — ya koi mast naya gift lao.
+      <b>Chai-samosa energy, zero guilt, aur full mohalla laughter!</b> 😄
+    </p>
+    <div class="chips">
+      <span class="chip">💵 Adults $20 • Kids $10</span>
+      <span class="chip" style="border-color:#fb7185">🔒 3 Steals = Rishta Pakka</span>
+      <span class="chip" style="border-color:#6ee7b7">⚡ 30 second mein samajh aa jayega</span>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn btn-gold btn-lg" data-act="screen" data-s="setup">Chalo Shuru Karein 🚀</button>
+      <button class="btn btn-red" data-act="demo">Quick Demo (Sample Names)</button>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <div class="center">
+      <h3 class="display h2" style="color:var(--gold)">Khel Kya Hai?</h3>
+      <p class="muted" style="margin-top:.3rem">Rahul ke poster ke 5 rules — simple, clean, aur bilkul tension-free.</p>
+    </div>
+    <div class="steps" style="margin-top:.6rem">
+      <div class="step"><div class="n">1</div><div class="ico">🎁</div><h4>Gift Lao</h4><p>Ek wrapped gift. Adults max $20, Kids max $10. Budget ka dhyaan — ego ka nahi!</p></div>
+      <div class="step"><div class="n">2</div><div class="ico">🎫</div><h4>Parchhi Nikalo</h4><p>Number draw se turn order tay hoga. Kismat ka khel, rona mana hai.</p></div>
+      <div class="step"><div class="n">3</div><div class="ico">🔥</div><h4>Kholo ya Chheeno</h4><p>Apni baari pe naya gift kholo <b>YA</b> kisi ka khula gift chheen lo.</p></div>
+      <div class="step"><div class="n">4</div><div class="ico">😭</div><h4>Chhin Gaya? Badla Lo!</h4><p>Gift chhina toh turant naya kholo ya kisi aur se chheen lo.</p></div>
+      <div class="step"><div class="n">5</div><div class="ico">🔒</div><h4>3 Steal = Locked</h4><p>Teen baar chhinne ke baad gift <b>LOCK</b> — ab permanent rishta! 💍</p></div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card mode masala">
+      <div class="ico">🌶️</div>
+      <div>
+        <h4 class="display">Adults Pool = Masala Mode (default)</h4>
+        <p>Har steal pe <b>Wheel ghumao</b>, naya gift khulne pe <b>20 second ka Hype Pitch</b>, aur Story / Thumka Tax ka dar. Koi chip, koi math nahi — haath mein samosa hai, calculator nahi!</p>
+      </div>
+    </div>
+    <div class="card mode classic">
+      <div class="ico">🎯</div>
+      <div>
+        <h4 class="display">Kids Pool = Classic Mode (default)</h4>
+        <p>Fast &amp; simple — poster wale rules, bas. Bachche bore nahi honge, wait nahi karenge. Chahiye toh upar <b>Twists</b> button se masala bhi daal sakte ho.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <div class="center">
+      <h3 class="display h2" style="color:var(--gold)">Kismat Ka Wheel 🎡</h3>
+      <p class="muted" style="margin-top:.3rem">Adults pool mein har steal pe ye 6 mein se ek nikalega:</p>
+    </div>
+    <div class="slices" id="w-slices"></div>
+  </div>
+
+  <div class="card stack">
+    <h3 class="display h2" style="color:var(--gold)">Mohalla Niyam 📜</h3>
+    <ul class="niyam">
+      <li><span>💸</span> Gift ka budget $20, ego ka budget unlimited.</li>
+      <li><span>🤝</span> Steal karo, par pyaar se. Dushmani sirf game tak!</li>
+      <li><span>📵</span> Phone nikaal ke gift ka rate Google karna <b>&nbsp;mana hai</b>.</li>
+      <li><span>😭</span> Jiska gift chhina, use 10 second ka drama karne ka poora haq hai.</li>
+      <li><span>🥟</span> Gift gaya toh gaya — par samosa kisi se nahi chhinega.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== SETUP ==================== -->
+<section id="screen-setup" class="screen stack">
+  <div class="setup-head">
+    <div>
+      <span class="pill" id="s-badge">Adults Pool • Max $20</span>
+      <h2 class="display h2" style="margin-top:.5rem">Players &amp; Turn Order</h2>
+      <p class="muted" style="margin-top:.3rem">Naam daalo (comma se alag) — Adults aur Kids ki list alag save hoti hai.</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" data-act="sample">🪄 Sample Names</button>
+      <button class="btn btn-red" data-act="draw">🎫 Parchhi Nikalo</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <form id="addform" class="addrow" autocomplete="off">
+      <input type="text" id="nameinput" placeholder="e.g. Priya, Vikram, Sneha, Rohan" />
+      <button class="btn btn-gold" type="submit">➕ Add</button>
+    </form>
+  </div>
+
+  <div class="players" id="s-players"></div>
+
+  <div class="card startbar">
+    <div>
+      <p class="display" style="font-size:1.6rem;font-weight:600">Total Players: <span id="s-count" style="color:var(--gold)">0</span></p>
+      <p class="muted" style="font-size:.9rem">Mode: <b id="s-mode" style="color:var(--gold)"></b></p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" data-act="settings">⚙️ Twists</button>
+      <button class="btn btn-red btn-lg" data-act="start">Start Live Board 🚀</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BOARD ==================== -->
+<section id="screen-board" class="screen">
+  <div class="card turn">
+    <div class="row">
+      <span class="pill" id="b-pool">Adults • Max $20</span>
+      <span class="pill cool" id="b-turn">Turn 1 of 2</span>
+      <span class="pill hot hidden" id="b-rebound">🔥 Badla Round!</span>
+    </div>
+
+    <div class="turn-main">
+      <span id="b-avatar"></span>
+      <div>
+        <div class="kicker" id="b-kicker">Ab Teri Baari!</div>
+        <h2 class="turn-name display" id="b-name">—</h2>
+        <p class="next">Next up: <b id="b-next">—</b></p>
+      </div>
+    </div>
+
+    <div class="order" id="b-order"></div>
+    <div class="ticker" id="b-ticker"></div>
+    <div class="actions" id="b-actions"></div>
+
+    <div class="turn-tools">
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" data-act="prev">⬅️ Prev</button>
+        <button class="btn btn-ghost btn-sm" data-act="next">Next Turn ➡️</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" data-act="chai">☕ Chai Break</button>
+        <button class="btn btn-ghost btn-sm hidden" id="bidbtn" data-act="bid">💰 Bid War</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="board-cols">
+    <div>
+      <div class="sec-title">
+        <h3 class="display">Opened Gifts Board <span class="pill" id="b-count">0 Opened</span></h3>
+        <button class="btn btn-ghost btn-sm" data-act="screen" data-s="finale">View Finale &amp; Awards 🏆</button>
+      </div>
+      <div class="gifts" id="gifts"></div>
+    </div>
+    <aside class="card sticky-col">
+      <h3 class="display" style="font-size:1.4rem;color:var(--gold);margin-bottom:.8rem">📣 Live Highlights</h3>
+      <ul class="log" id="log"></ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== FINALE ==================== -->
+<section id="screen-finale" class="screen stack">
+  <div class="card finale-hero stack">
+    <div class="big">🎉🏆🎁</div>
+    <p class="pill" style="margin:0 auto">Jacob Francis Way • <span id="f-pool">Adults</span></p>
+    <h2 class="display h2" style="font-size:clamp(2rem,6vw,3.6rem)">Khel Khatam — Happy Holidays!</h2>
+    <p class="muted" style="max-width:36rem;margin:0 auto;font-size:1.05rem;line-height:1.5">
+      "Purane gifts ko naya ghar mila, dosti ka test hua, aur sabse zyada hasi Jacob Francis Way pe aayi!"
+    </p>
+    <div class="row" style="justify-content:center">
+      <button class="btn btn-gold" data-act="confetti">More Confetti! 🎊</button>
+      <button class="btn btn-red" data-act="copy">📋 Copy Summary</button>
+      <button class="btn btn-ghost" data-act="screen" data-s="board">Back to Board</button>
+    </div>
+  </div>
+
+  <div class="awards" id="f-awards"></div>
+
+  <div class="card">
+    <div class="sec-title">
+      <h3 class="display" style="color:var(--gold)">Gift &amp; Final Holder Summary</h3>
+      <button class="btn btn-gold btn-sm" data-act="givers" id="giverbtn">🕵️ Raaz Kholo: Kisne Diya?</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Gift</th><th>Final Holder</th><th>Original Giver</th><th style="text-align:center">Steals</th><th style="text-align:center">Status</th></tr></thead>
+        <tbody id="f-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="display" style="color:var(--gold);margin-bottom:.8rem">🎬 Poori Raat Ka Replay</h3>
+    <ul class="log" id="f-log"></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Rules -->
+<div class="modal" id="m-rules"><div class="sheet">
+  <div class="sheet-head"><div><h3 class="display">Rules / Kaise Khele?</h3><small>Official Jacob Francis Way poster rules</small></div><button class="x-btn" data-act="close" data-m="m-rules">&times;</button></div>
+  <p><b>Theme:</b> Purane, extra ya unused festive gifts swap karo — ya koi fun naya gift lao!</p>
+  <p><b>Value:</b> Adults max <b style="color:var(--gold)">$20</b> • Kids (optional) max <b style="color:var(--gold)">$10</b>.</p>
+  <ol style="margin:0;padding-left:1.3rem;display:grid;gap:.45rem;line-height:1.45">
+    <li>Sab ek wrapped gift laate hain (value limit ke andar).</li>
+    <li>Number draw karo — wahi turn order hai.</li>
+    <li>Apni baari pe <b>naya</b> gift kholo <b>YA</b> khula gift <b>steal</b> karo.</li>
+    <li>Gift chhin gaya? Naya kholo ya kisi aur se steal karo.</li>
+    <li>Jab tak saare gifts khul nahi jaate, khel chalta rahega!</li>
+  </ol>
+  <p><b>Steal limit:</b> Max <b>3 steals</b> per gift. 3rd steal ke baad gift <b style="color:var(--ice)">LOCKED 🔒</b>.</p>
+  <button class="btn btn-gold btn-block" data-act="close" data-m="m-rules">Samajh Gaya! Party Shuru 🎉</button>
+</div></div>
+
+<!-- Twists / settings -->
+<div class="modal" id="m-settings"><div class="sheet">
+  <div class="sheet-head"><div><h3 class="display">⚙️ Twists — <span id="set-pool">Adults</span></h3><small>Har pool ke liye alag. Jo pasand, wo ON karo!</small></div><button class="x-btn" data-act="close" data-m="m-settings">&times;</button></div>
+  <label class="setrow"><span><b>🎡 Steal Wheel</b><small>Har steal pe wheel: Freeze Ray, Kavach, Story Tax, Thumka Tax, Chaos Swap…</small></span><input type="checkbox" class="sw" id="set-wheel" /></label>
+  <label class="setrow"><span><b>🎤 Hype Pitch + Stories</b><small>Naya gift khulte hi 20 second ka pitch, aur Story Tax ke funny sawaal.</small></span><input type="checkbox" class="sw" id="set-story" /></label>
+  <label class="setrow"><span><b>💰 Bid War (optional)</b><small>30 second ka play-money bidding timer. Thoda math — sirf unke liye jo shauqeen hain!</small></span><input type="checkbox" class="sw" id="set-bid" /></label>
+  <div class="row">
+    <button class="btn btn-ghost" style="flex:1" data-act="preset" data-k="classic">🎯 Classic</button>
+    <button class="btn btn-red" style="flex:1" data-act="preset" data-k="masala">🌶️ Full Masala</button>
+  </div>
+  <button class="btn btn-gold btn-block" data-act="close" data-m="m-settings">Done ✅</button>
+</div></div>
+
+<!-- Unwrap -->
+<div class="modal" id="m-unwrap"><div class="sheet">
+  <div class="sheet-head"><div><h3 class="display">🎁 Naya Gift Kholo</h3><small>Khol raha hai: <b id="u-who" style="color:var(--gold)">—</b></small></div><button class="x-btn" data-act="close" data-m="m-unwrap">&times;</button></div>
+  <form id="unwrapform" class="stack" style="gap:1rem" autocomplete="off">
+    <div>
+      <label class="lbl" for="u-name">Gift kya nikla? (skip kar sakte ho)</label>
+      <input type="text" id="u-name" placeholder="e.g. Scented Candle / Masala Chai Set" />
+      <div class="suggest" id="u-suggest" style="margin-top:.55rem"></div>
+    </div>
+    <div>
+      <label class="lbl" for="u-giver">Original giver (secret — locked hone pe reveal)</label>
+      <select id="u-giver"></select>
+    </div>
+    <div class="row">
+      <button class="btn btn-gold btn-lg" style="flex:1" type="submit">Board Pe Lagao ✨</button>
+      <button class="btn btn-ghost" type="button" data-act="close" data-m="m-unwrap">Cancel</button>
+    </div>
+  </form>
+</div></div>
+
+<!-- Pitch -->
+<div class="modal" id="m-pitch"><div class="sheet center">
+  <div class="sheet-head"><div></div><button class="x-btn" data-act="close" data-m="m-pitch">&times;</button></div>
+  <div class="bigemoji" id="p-emoji">🎁</div>
+  <div>
+    <h3 class="display" style="font-size:2rem;color:var(--gold)">🎤 Pitch Time!</h3>
+    <p style="margin-top:.4rem"><b id="p-who">—</b>, <b id="p-gift">gift</b> ko 20 second mein bech do!</p>
+  </div>
+  <div class="prompt" id="p-prompt"></div>
+  <div class="timer" id="p-timer">20</div>
+  <div class="bar"><i id="p-bar"></i></div>
+  <div class="row" style="justify-content:center">
+    <button class="btn btn-gold btn-lg" data-act="pitchgo">▶ Shuru! (20s)</button>
+    <button class="btn btn-ghost" data-act="close" data-m="m-pitch">Skip</button>
+  </div>
+</div></div>
+
+<!-- Steal -->
+<div class="modal" id="m-steal"><div class="sheet red">
+  <div class="sheet-head"><div><h3 class="display">🔥 Gift Chheeno!</h3><small>Chor: <b id="st-who" style="color:#fda4af">—</b></small></div><button class="x-btn" data-act="close" data-m="m-steal">&times;</button></div>
+  <div>
+    <label class="lbl" for="st-select">Kiska gift chheenna hai?</label>
+    <select id="st-select"></select>
+  </div>
+  <div class="stack" style="gap:.6rem">
+    <button class="btn btn-red btn-lg btn-block" id="st-go" data-act="stealgo">Confirm Steal! 🔥</button>
+    <button class="btn btn-ghost btn-sm btn-block hidden" id="st-plain" data-act="stealplain">Bina wheel ke seedha steal</button>
+  </div>
+</div></div>
+
+<!-- Wheel -->
+<div class="modal" id="m-wheel"><div class="sheet wide">
+  <div class="sheet-head"><div><h3 class="display">🎡 Kismat Ka Wheel</h3><small><b id="w-who" style="color:#fda4af">—</b> chheen raha hai <b id="w-gift" style="color:var(--gold)">—</b></small></div><button class="x-btn" data-act="close" data-m="m-wheel">&times;</button></div>
+  <div class="two" style="align-items:center">
+    <div class="wheelwrap"><div class="pointer"></div><canvas id="wheel" width="720" height="720"></canvas></div>
+    <div class="verdict">
+      <div class="e" id="w-e">🤞</div>
+      <h4 class="display" id="w-title">Ghoom Raha Hai…</h4>
+      <p class="muted" id="w-desc">Dil thaam ke baitho!</p>
+      <div class="prompt hidden" id="w-prompt"></div>
+      <div class="timer hidden" id="w-timer" style="font-size:2.6rem"></div>
+      <button class="btn btn-ghost btn-sm hidden" id="w-taxgo" data-act="taxgo">⏱️ Timer Chalao</button>
+      <button class="btn btn-green btn-block hidden" id="w-apply" data-act="wheelapply">Ho Gaya — Board Update ✅</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- Parchhi draw -->
+<div class="modal" id="m-draw"><div class="sheet wide center">
+  <div class="sheet-head"><div><h3 class="display">🎫 Parchhi Nikalo!</h3><small>Tap karo agla naam jaldi dekhne ke liye</small></div><button class="x-btn" data-act="skipdraw">&times;</button></div>
+  <div class="drawstage" id="d-stage" data-act="nextdraw"></div>
+  <div class="draw-list" id="d-list"></div>
+  <div class="row hidden" id="d-actions" style="justify-content:center">
+    <button class="btn btn-gold btn-lg" data-act="drawdone">Chalo Khel Shuru! 🚀</button>
+    <button class="btn btn-ghost" data-act="draw">🔁 Dobara Draw</button>
+  </div>
+</div></div>
+
+<!-- Chai -->
+<div class="modal" id="m-chai"><div class="sheet center">
+  <div class="cup">☕<span class="steam">〰️</span><span class="steam">〰️</span><span class="steam">〰️</span></div>
+  <h3 class="display" style="font-size:2rem;color:var(--gold)">Chai Break!</h3>
+  <p class="muted">Samosa lo, chai lo, gossip karo — phir wapas steal karna hai!</p>
+  <div class="timer" id="c-time">5:00</div>
+  <div class="row" style="justify-content:center">
+    <button class="btn btn-ghost" data-act="chaiplus">+1 min</button>
+    <button class="btn btn-gold btn-lg" data-act="close" data-m="m-chai">Wapas Chalo! 🔥</button>
+  </div>
+</div></div>
+
+<!-- Bid -->
+<div class="modal" id="m-bid"><div class="sheet purple center">
+  <div class="sheet-head"><div style="text-align:left"><h3 class="display">💰 30s Bid War</h3><small>Optional • play-money chips</small></div><button class="x-btn" data-act="close" data-m="m-bid">&times;</button></div>
+  <div class="card">
+    <div class="timer" id="bd-timer" style="font-size:3rem">30s</div>
+    <div class="display" style="font-size:3.4rem;font-weight:700"><span id="bd-amt">10</span> <span style="font-size:1.2rem" class="muted">chips</span></div>
+  </div>
+  <div class="row" style="justify-content:center">
+    <button class="btn btn-ghost" data-act="bump" data-n="5">+5</button>
+    <button class="btn btn-gold" data-act="bump" data-n="10">+10</button>
+    <button class="btn btn-red" data-act="bump" data-n="20">+20</button>
+  </div>
+  <div class="row" style="justify-content:center">
+    <button class="btn btn-ghost btn-sm" data-act="bidgo">Start 30s</button>
+    <button class="btn btn-ghost btn-sm" data-act="bidreset">Reset</button>
+  </div>
+</div></div>
+
+<!-- Reset -->
+<div class="modal" id="m-reset"><div class="sheet center" style="max-width:380px;border-color:#fb7185">
+  <div style="font-size:3.4rem">🧹</div>
+  <h3 class="display" style="font-size:1.7rem">Reset <span id="r-pool">Adults</span> Pool?</h3>
+  <p class="muted">Is pool ke players aur gifts clear ho jayenge. Doosra pool safe rahega.</p>
+  <div class="row"><button class="btn btn-red" style="flex:1" data-act="resetgo">Haan, Reset</button><button class="btn btn-ghost" style="flex:1" data-act="close" data-m="m-reset">Cancel</button></div>
+</div></div>
+
+<script>
+/* ============================================================
+   CONTENT BANKS  (Hinglish, family-friendly, mohalla-approved)
+   ============================================================ */
+const MAX_STEALS = 3;
+const STORAGE_KEY = 'jfw_white_elephant_v4_masala';
+
+const AVATARS = [
+  'linear-gradient(135deg,#ffca45,#f59e0b)','linear-gradient(135deg,#fb7185,#e11d48)','linear-gradient(135deg,#5eead4,#14b8a6)',
+  'linear-gradient(135deg,#c4b5fd,#7c3aed)','linear-gradient(135deg,#7dd3fc,#0ea5e9)','linear-gradient(135deg,#fdba74,#ea580c)',
+  'linear-gradient(135deg,#86efac,#16a34a)','linear-gradient(135deg,#f9a8d4,#db2777)','linear-gradient(135deg,#fde68a,#ca8a04)','linear-gradient(135deg,#a5b4fc,#4f46e5)'
+];
+const TINTS = [['#7a1230','#44091a'],['#0e5a44','#07382a'],['#7a5a08','#4a3604'],['#3b2a7a','#251a4d'],['#0f5a7a','#093a4d'],['#7a3a10','#4d2308']];
+
+const SLICES = [
+  { id:'clean',  label:'Clean Steal', emoji:'✅', color:'#0f766e', title:'Clean Steal!',  desc:'Koi twist nahi — gift seedha aapka. Zero drama!' },
+  { id:'freeze', label:'Freeze Ray',  emoji:'❄️', color:'#0369a1', title:'FREEZE RAY!',   desc:'Steal ho gaya AUR gift turant LOCK — ab koi nahi chheen sakta!' },
+  { id:'shield', label:'Kavach',      emoji:'🛡️', color:'#4d7c0f', title:'KAVACH!',       desc:'Steal FAIL! Gift apne holder ke paas safe. Aapko naya gift kholna padega.' },
+  { id:'story',  label:'Story Tax',   emoji:'🎤', color:'#7e22ce', title:'Story Tax!',    desc:'Gift milega — par pehle ek kahani sunani padegi!' },
+  { id:'dance',  label:'Thumka Tax',  emoji:'💃', color:'#be185d', title:'Thumka Tax!',   desc:'Gift milega — par pehle 10 second ka dance!' },
+  { id:'chaos',  label:'Chaos Swap',  emoji:'🌪️', color:'#b45309', title:'CHAOS SWAP!',   desc:'Steal ho gaya + do random padosiyon ke gifts aapas mein swap!' }
+];
+
+const T = {
+  unwrap: [
+    "Arre waah {name}! {gift} — Diwali ka bacha hua stock toh nahi? 😂",
+    "{name} ne {gift} kholi, aur sabki aankhein chamak gayi! 👀",
+    "Dekho dekho, {gift}! Ab iske peeche line lagegi 🏃",
+    "Packing dekh ke laga Ambani ka hai, nikla Sharma ji ka! 😆",
+    "Wah {name}! Muskurahat aisi jaise lottery lagi ho 🎰",
+    "{gift} aa gaya mohalle mein — ab shuru hogi chheena-jhapti! 🔥",
+    "Ye gift WhatsApp University se approved hai 🎓",
+    "Re-gifting ke Olympic gold medalist yahin baithe hain 🥇",
+    "{name} ka reaction: 'Waah, bilkul wahi chahiye tha!' (Oscar milna chahiye 🎭)"
+  ],
+  steal: [
+    "{thief} ne {victim} ka {gift} uda liya! Chor chor! 🦹",
+    "Dosti alag, gift alag! {thief} ne {gift} chheen liya 🔥",
+    "{victim} ki aankhon mein aansoo… {gift} ab {thief} ke paas 😭",
+    "Ye steal nahi, 'strategic acquisition' hai 💼 — {thief} ne {gift} le liya",
+    "Aunty ne bhi shaadi mein plate aise nahi chheeni thi! 🍽️ Shabaash {thief}!",
+    "{thief}: 'Sorry not sorry' 😎 {gift} ab mera hai!",
+    "{victim} ka dil toota, {gift} chhoota 💔"
+  ],
+  lock: [
+    "LOCK! {gift} ab {holder} ke saath 'Rishta Pakka' 💍🔒",
+    "3 steal pure! {gift} ka registry {holder} ke naam ho gaya 📜🔒",
+    "Ab Police bhi chhudwa nahi sakti! 🚔 {gift} → {holder}",
+    "Case closed! {holder} ko {gift} mubarak ho — permanent hai! 🔒"
+  ],
+  rebound: [
+    "{victim}, badla lene ka time! Chai pi ke steal karo ☕😈",
+    "{victim} ki baari: naya gift kholo ya badla lo — dono mein maza hai! 😈",
+    "Jiska gift gaya, wahi ab sabse khatarnaak hai — {victim} ready? 👀"
+  ],
+  shield: [
+    "KAVACH! 🛡️ {gift} ko koi haath nahi laga sakta! {thief}, ab naya gift kholo.",
+    "Steal FAIL! {victim} ka guardian angel duty pe tha 😇 {thief} haath malte reh gaye!"
+  ],
+  freeze: [
+    "❄️ FREEZE RAY! {gift} {thief} ke haath mein hamesha ke liye jam gaya!"
+  ],
+  chaos: [
+    "🌪️ CHAOS! {a} aur {b} ke gifts aapas mein badal gaye! Ab kaun kya bola? 😂",
+    "🌪️ Plot twist! {a} aur {b} ke gifts ne apna ghar badal liya!"
+  ]
+};
+
+const IDLE = [
+  "Commentator Bhai: {name} ke chehre pe 'main toh steal hi karunga' wali smile hai… 🧐",
+  "Reminder: Gift $20 ke andar, ego unlimited! 😎",
+  "Chai thandi ho rahi hai, game garam rakho! ☕🔥",
+  "Pro tip: Jo gift sabse zyada chhupa ke rakha jaye, wahi sabse zyada chheena jata hai 🤫",
+  "3 steal ke baad 'Rishta Pakka' — phir koi kuch nahi kar sakta! 💍",
+  "{name} ji, dil se khelo, par dimaag se chheeno! 🧠",
+  "Dosti test hone wali hai… {next}, tayyar raho! 😈",
+  "Bachchon ke gifts pe bhi nazar rakhna, par pyaar se! 🧒",
+  "Rule no. 1: Rona allowed hai, par sirf 10 second ke liye 😭",
+  "Samosa khao, par apne gift ko mat bhoolo! 🥟",
+  "Aaj ka sabse bada sawaal: {name} shareef banega ya chor? 🤔"
+];
+
+const PITCH = [
+  "Teleshopping uncle ban jao: 'Sirf aaj ke liye, sirf aapke liye!' 📺",
+  "Shark Tank pitch do — valuation batao aur 'I'm out' ka darr dikhao! 🦈",
+  "Bollywood trailer voice mein: 'Ek gift… hazaar chor…' 🎬",
+  "Rishta aunty ki tarah introduce karo: 'Ladka sushil hai, gharelu hai, wrapping bhi achhi hai!' 💍",
+  "Dadi-Nani ka nuskha wali tarah batao — ye gift har bimari ka ilaaj hai! 🌿",
+  "Cricket commentator ban jao: 'Aur ye gift gaya boundary ke paar!' 🏏",
+  "Wedding DJ voice: 'Sabhi mehmaano se request hai…' 🎧"
+];
+
+const STORY_ADULT = [
+  "Apni sabse embarrassing 'wrong WhatsApp group' wali kahani sunao! 📱",
+  "Mummy/Papa ka sabse funny 'Beta, tum samjhe nahi' moment batao!",
+  "Apni life ka sabse bada 'desi jugaad' kya tha?",
+  "Pehli baar snow dekhi toh kya kiya? (Honest version only!) ❄️",
+  "Aisa gift jo mila aur turant re-gift kar diya — kaun sa tha? 🎁",
+  "Mohalle ka sabse funny incident jo dekha ya suna ho.",
+  "Kisi aunty-uncle ka legendary dialogue jo kabhi nahi bhoolta!",
+  "Pehle interview ka sabse awkward sawaal kya tha?",
+  "Sabse bura gift kaun sa mila — naam optional 😉",
+  "Bachpan ka woh badmaash kaam jo mummy ko aaj tak nahi pata (clean version!)"
+];
+const STORY_KIDS = [
+  "Apne favourite cartoon character ban ke 10 second bolo! 🎭",
+  "Aaj tak ka sabse funny sapna kya aaya tha? 💭",
+  "Agar tum elephant hote toh kya karte? Acting karo! 🐘",
+  "Santa ko ek funny request bhejo! 🎅",
+  "Apna sabse favourite khana kaise banta hai, acting ke saath batao! 🍕"
+];
+const DANCE = [
+  "10 second ka Bhangra! 🕺",
+  "Slow-motion 'hero entry' — baal hawa mein udte hue! 💨",
+  "Aunty ji ka shaadi wala dance — full josh mein! 💃",
+  "Garba ke 5 steps, abhi, yahin! 🪘",
+  "Robot dance — 10 second, no blinking! 🤖",
+  "Open-arms 'romantic hero' pose + dhire se jhoomo! 🌹",
+  "Dhol ki awaaz imagine karo aur thumka lagao! 🥁"
+];
+
+const GIFT_EMOJI = [
+  [/candle|diya|incense|aroma/i,'🕯️'],[/mug|cup|chai|tea|coffee/i,'☕'],[/choco|candy|sweet|mithai|cookie|cake|snack|nut|dry ?fruit|biscuit/i,'🍫'],
+  [/wine|beer|whisk|drink|juice/i,'🍷'],[/sock|slipper|shoe/i,'🧦'],[/book|journal|diary|notebook|pen/i,'📚'],
+  [/game|puzzle|toy|lego|card|cards/i,'🧩'],[/plant|flower|succulent|bonsai/i,'🪴'],[/speaker|ear|headphone|charger|cable|gadget|lamp|light|led|power|bank/i,'🔌'],
+  [/blanket|scarf|glove|hat|cap|sweater|shawl|muffler/i,'🧣'],[/gift ?card|voucher|cash|amazon/i,'💳'],[/bag|tote|wallet|purse/i,'👜'],
+  [/soap|lotion|spa|bath|perfume|cream|serum/i,'🧴'],[/kitchen|pan|pot|spice|masala|cook|utensil|bowl|plate|lunch|bottle|flask|tumbler/i,'🍳'],
+  [/decor|ornament|tree|christmas|santa|snow|wreath/i,'🎄'],[/photo|frame|art|painting/i,'🖼️'],[/mystery|surprise/i,'🎁']
+];
+const GIFT_QUICK = [['Candle','🕯️'],['Mug','☕'],['Chocolates','🍫'],['Socks','🧦'],['Gadget','🔌'],['Decor','🎄'],['Snacks','🍿'],['Mystery Box','🎁']];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const rand = a => a[Math.floor(Math.random() * a.length)];
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] != null ? v[k] : ''));
+const uid = () => 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function defaultSettings(kind) {
+  return kind === 'adults' ? { wheel: true, story: true, bidding: false } : { wheel: false, story: false, bidding: false };
+}
+function mkPlayer(name, color) { return { id: uid(), name, color: color % AVATARS.length, steals: 0, stolenFrom: 0 }; }
+function emptyPool(kind, names = []) {
+  return { players: names.map((n, i) => mkPlayer(n, i)), gifts: [], turnIndex: 0, reboundPlayerId: null, log: [], settings: defaultSettings(kind), colorSeq: names.length, star: null };
+}
+function defaultState() {
+  return { activePool: 'adults', screen: 'welcome', sound: true, tv: false, pools: { adults: emptyPool('adults', ['Aarushi', 'Rahul']), kids: emptyPool('kids') } };
+}
+function normalize(s) {
+  const d = defaultState(), out = { ...d, ...s, pools: {} };
+  ['adults', 'kids'].forEach(k => {
+    const src = (s.pools && s.pools[k]) || {};
+    out.pools[k] = { ...d.pools[k], ...src, settings: { ...defaultSettings(k), ...(src.settings || {}) },
+      players: src.players || d.pools[k].players, gifts: src.gifts || [], log: src.log || [] };
+  });
+  if (!['welcome', 'setup', 'board', 'finale'].includes(out.screen)) out.screen = 'welcome';
+  if (!out.pools[out.activePool]) out.activePool = 'adults';
+  return out;
+}
+function loadState() {
+  try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? normalize(JSON.parse(raw)) : defaultState(); }
+  catch (e) { return defaultState(); }
+}
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+let state = loadState();
+const undoStack = [];
+const ui = { flash: null, shake: null, revealGivers: false, ticker: '', tickerUntil: 0, pending: null, verdict: null, spinning: false, wheelAngle: 0, wheelPhase: 0, audio: null };
+const timers = {};
+
+const pool = () => state.pools[state.activePool];
+const getP = id => pool().players.find(p => p.id === id) || { id: '', name: 'Secret', color: 0, steals: 0 };
+const isLocked = g => g.locked || g.steals >= MAX_STEALS;
+const isKids = () => state.activePool === 'kids';
+const limitLabel = () => (isKids() ? '$10' : '$20');
+const settings = () => pool().settings;
+const isMasala = () => { const s = settings(); return s.wheel || s.story || s.bidding; };
+const isGameOver = () => { const p = pool(); return p.players.length >= 2 && p.gifts.length >= p.players.length && !p.reboundPlayerId; };
+function activeActor() { const p = pool(); return p.reboundPlayerId ? getP(p.reboundPlayerId) : (p.players[p.turnIndex] || { id: '', name: '—', color: 0 }); }
+function stealable() { const a = activeActor(); return pool().gifts.filter(g => !isLocked(g) && g.holderId !== a.id); }
+function addLog(i, t) { const p = pool(); p.log.push({ i, t }); if (p.log.length > 100) p.log.shift(); }
+function avatar(p, s = 44) { return `<span class="avatar" style="--s:${s}px;--g:${AVATARS[(p.color || 0) % AVATARS.length]}">${esc((p.name || '?').trim().charAt(0).toUpperCase() || '?')}</span>`; }
+function giftEmoji(name) { for (const [re, e] of GIFT_EMOJI) if (re.test(name)) return e; return '🎁'; }
+
+function pushUndo() { undoStack.push(JSON.stringify(state)); if (undoStack.length > 25) undoStack.shift(); $('undobtn').disabled = false; }
+function undo() {
+  if (!undoStack.length) return;
+  state = JSON.parse(undoStack.pop()); save(); ui.flash = ui.shake = null;
+  renderAll(); toast('Undo ho gaya! Pehle jaisa sab theek 🙏', 'info');
+}
+
+/* ============================================================
+   SOUND
+   ============================================================ */
+function ac() {
+  if (!ui.audio) { try { ui.audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (ui.audio && ui.audio.state === 'suspended') ui.audio.resume();
+  return ui.audio;
+}
+function tone(f, d = .12, type = 'sine', v = .12, delay = 0) {
+  if (!state.sound) return; const a = ac(); if (!a) return;
+  try {
+    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
+  } catch (e) {}
+}
+const sfx = {
+  unwrap() { [523, 659, 784].forEach((f, i) => tone(f, .14, 'triangle', .12, i * .08)); },
+  steal() { tone(392, .12, 'sawtooth', .07); tone(294, .22, 'sawtooth', .07, .11); },
+  lock() { tone(110, .35, 'square', .09); tone(880, .25, 'sine', .1, .14); },
+  tick() { tone(1300, .03, 'square', .035); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .2, 'triangle', .12, i * .1)); },
+  fanfare() { [392, 392, 392, 523, 659, 784, 1047].forEach((f, i) => tone(f, .2, 'triangle', .12, i * .11)); },
+  drum() { tone(90, .14, 'sine', .22); tone(90, .14, 'sine', .22, .16); tone(90, .3, 'sine', .25, .32); },
+  pop() { tone(700, .07, 'sine', .1); tone(940, .08, 'sine', .08, .06); }
+};
+
+/* ============================================================
+   UI HELPERS: toast, modal, timers, ticker
+   ============================================================ */
+function toast(msg, type = '') {
+  const c = $('toasts'); while (c.children.length >= 3) c.firstChild.remove();
+  const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; c.appendChild(t);
+  setTimeout(() => t.classList.add('out'), 4300); setTimeout(() => t.remove(), 4800);
+}
+const MODAL_TIMERS = { 'm-pitch': 'pitch', 'm-bid': 'bid', 'm-chai': 'chai', 'm-wheel': 'tax' };
+function openM(id) { $(id).classList.add('open'); }
+function closeM(id) {
+  $(id).classList.remove('open');
+  if (MODAL_TIMERS[id]) stopTimer(MODAL_TIMERS[id]);
+  if (id === 'm-wheel') { ui.pending = null; ui.verdict = null; }
+  if (id === 'm-draw') clearTimeout(drawTimer);
+}
+function startTimer(key, secs, onTick, onEnd) {
+  stopTimer(key); let left = secs; onTick(left, secs);
+  timers[key] = setInterval(() => { left--; onTick(left, secs); if (left <= 0) { stopTimer(key); if (onEnd) onEnd(); } }, 1000);
+}
+function stopTimer(k) { if (timers[k]) { clearInterval(timers[k]); delete timers[k]; } }
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+function say(text, hold = 9000) {
+  ui.ticker = text; ui.tickerUntil = Date.now() + hold;
+  const el = $('b-ticker'); el.innerHTML = `<span class="live">LIVE</span><span class="tk">${esc(text)}</span>`;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+}
+function idleSay() {
+  if (state.screen !== 'board' || Date.now() < ui.tickerUntil) return;
+  const p = pool(), a = activeActor(), n = p.players[(p.turnIndex + 1) % Math.max(p.players.length, 1)] || { name: '—' };
+  say(fmt(rand(IDLE), { name: a.name, next: n.name }), 0);
+}
+
+/* ============================================================
+   NAVIGATION + HEADER
+   ============================================================ */
+function switchScreen(s) {
+  state.screen = s; save();
+  document.querySelectorAll('.screen').forEach(e => e.classList.remove('on'));
+  $('screen-' + s).classList.add('on');
+  if (s === 'finale') { burst({ count: 130, emoji: true }); sfx.fanfare(); }
+  if (s === 'board') keepAwake();
+  renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function switchPool(p) {
+  if (state.activePool === p) return;
+  state.activePool = p; ui.ticker = ''; save(); renderAll();
+  toast(p === 'adults' ? 'Adults Pool (Max $20) — Masala Mode ready 🌶️' : 'Kids Pool (Max $10) — Fast & Classic 🎯', 'info');
+}
+function renderHeader() {
+  $('pool-adults').classList.toggle('on', !isKids()); $('pool-kids').classList.toggle('on', isKids());
+  const chip = $('modechip'); const m = isMasala();
+  chip.className = 'modechip' + (m ? ' masala' : ''); chip.textContent = (m ? '🌶️ Masala Mode' : '🎯 Classic Mode') + ' ⚙️';
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === state.screen));
+  $('soundbtn').textContent = state.sound ? '🔊' : '🔇';
+  $('undobtn').disabled = !undoStack.length;
+  $('r-pool').textContent = isKids() ? 'Kids' : 'Adults';
+}
+function renderAll() { renderHeader(); renderSetup(); renderBoard(); renderFinale(); }
+
+/* ============================================================
+   SETUP
+   ============================================================ */
+function addPlayers(names) {
+  const p = pool(); let added = 0;
+  names.forEach(n => {
+    if (p.players.some(x => x.name.toLowerCase() === n.toLowerCase())) return;
+    p.players.push(mkPlayer(n, p.colorSeq++)); added++;
+  });
+  return added;
+}
+function renderSetup() {
+  const p = pool();
+  $('s-badge').textContent = `${isKids() ? 'Kids' : 'Adults'} Pool • Max ${limitLabel()} per gift`;
+  $('s-count').textContent = p.players.length;
+  $('s-mode').textContent = isMasala() ? 'Masala 🌶️ (' + [settings().wheel && 'Wheel', settings().story && 'Pitch+Stories', settings().bidding && 'Bid War'].filter(Boolean).join(' + ') + ')' : 'Classic 🎯 (Simple)';
+  $('s-players').innerHTML = p.players.length ? p.players.map((pl, i) => `
+    <div class="pl" style="animation-delay:${Math.min(i, 12) * 40}ms">
+      ${avatar(pl, 46)}<b>${esc(pl.name)}</b><span class="num">#${i + 1}</span>
+      <button class="x" data-act="rmplayer" data-id="${pl.id}" title="Remove">✕</button>
+    </div>`).join('') : `<div class="empty">Abhi koi player nahi. Upar naam daalo! 👆</div>`;
+}
+function sampleNames() {
+  addPlayers(isKids() ? ['Aarav', 'Ananya', 'Reyansh', 'Diya', 'Kabir'] : ['Priya', 'Vikram', 'Sneha', 'Rohan', 'Neha', 'Karan']);
+}
+
+/* turn order reveal */
+let drawIdx = -1, drawTimer = null;
+function startDraw() {
+  const p = pool(); if (p.players.length < 2) { toast('Kam se kam 2 players chahiye!', 'warn'); return; }
+  pushUndo(); shuffle(p.players); p.turnIndex = 0; p.reboundPlayerId = null; save(); renderAll();
+  drawIdx = -1; $('d-list').innerHTML = ''; $('d-actions').classList.add('hidden');
+  $('d-stage').innerHTML = `<div class="inner"><div style="font-size:4.5rem">🥁</div><div class="draw-name">Drumroll…</div></div>`;
+  openM('m-draw'); sfx.drum(); clearTimeout(drawTimer); drawTimer = setTimeout(nextDraw, 1300);
+}
+function nextDraw() {
+  clearTimeout(drawTimer); const pl = pool().players; drawIdx++;
+  if (drawIdx >= pl.length) { finishDraw(); return; }
+  const x = pl[drawIdx];
+  $('d-stage').innerHTML = `<div class="inner"><div class="draw-num">#${drawIdx + 1}</div>${avatar(x, 96)}<div class="draw-name">${esc(x.name)}</div></div>`;
+  $('d-list').insertAdjacentHTML('beforeend', `<span class="chip">${drawIdx + 1}. ${esc(x.name)}</span>`);
+  sfx.pop(); drawTimer = setTimeout(nextDraw, 1250);
+}
+function skipDraw() {
+  const pl = pool().players;
+  if (!$('m-draw').classList.contains('open')) return;
+  if (drawIdx < pl.length) { for (let i = drawIdx + 1; i < pl.length; i++) $('d-list').insertAdjacentHTML('beforeend', `<span class="chip">${i + 1}. ${esc(pl[i].name)}</span>`); drawIdx = pl.length; }
+  finishDraw();
+}
+function finishDraw() {
+  clearTimeout(drawTimer);
+  $('d-stage').innerHTML = `<div class="inner"><div style="font-size:4.5rem">🎉</div><div class="draw-name">Turn order set!</div><p class="muted" style="margin-top:.4rem">#1 se shuru — best of luck, chor banne ke liye!</p></div>`;
+  $('d-actions').classList.remove('hidden'); burst({ count: 90 }); sfx.fanfare();
+}
+
+/* ============================================================
+   BOARD
+   ============================================================ */
+function renderBoard() {
+  const p = pool(), actor = activeActor(), over = isGameOver(), N = p.players.length;
+  $('b-pool').textContent = `${isKids() ? 'Kids' : 'Adults'} • Max ${limitLabel()}`;
+  $('b-turn').textContent = over ? 'Game Over 🎉' : `Turn ${N ? Math.min(p.turnIndex + 1, N) : 0} of ${N}`;
+  $('b-rebound').classList.toggle('hidden', !p.reboundPlayerId || over);
+  $('b-avatar').innerHTML = N ? avatar(actor, 92) : '';
+  $('b-kicker').textContent = over ? 'Khel Khatam!' : (p.reboundPlayerId ? 'Badla Lene Ka Time!' : 'Ab Teri Baari!');
+  $('b-name').textContent = over ? 'Sab Gifts Khul Gaye! 🎉' : actor.name;
+  const nx = p.players[(p.turnIndex + 1) % Math.max(N, 1)];
+  $('b-next').textContent = over ? '—' : (nx ? nx.name : '—');
+  $('bidbtn').classList.toggle('hidden', !settings().bidding);
+
+  // turn order strip
+  const holding = {}; p.gifts.forEach(g => { holding[g.holderId] = g; });
+  $('b-order').innerHTML = p.players.map((pl, i) => {
+    const cls = (!over && !p.reboundPlayerId && i === p.turnIndex) ? 'now' : (pl.id === p.reboundPlayerId ? 'now hot' : (i < p.turnIndex ? 'done' : ''));
+    return `<div class="ord ${cls}">${avatar(pl, 46)}${holding[pl.id] ? `<span class="has">${holding[pl.id].emoji}</span>` : ''}<small>${i + 1}. ${esc(pl.name)}</small></div>`;
+  }).join('');
+
+  // actions
+  const canSteal = stealable().length > 0;
+  $('b-actions').innerHTML = over
+    ? `<button class="btn btn-gold btn-lg" style="grid-column:1/-1" data-act="screen" data-s="finale">🏆 Finale &amp; Awards Dekho!</button>`
+    : `<button class="btn btn-gold btn-lg" data-act="unwrap">🎁 Naya Gift Kholo</button>
+       <button class="btn btn-red btn-lg" data-act="steal" ${canSteal ? '' : 'disabled title="Abhi koi gift chheenne layak nahi"'}>🔥 Gift Chheeno${settings().wheel ? ' + 🎡' : ''}</button>`;
+
+  if (!ui.ticker) idleSay(); else $('b-ticker').innerHTML = `<span class="live">LIVE</span><span class="tk">${esc(ui.ticker)}</span>`;
+
+  // gifts
+  $('b-count').textContent = `${p.gifts.length} Opened`;
+  $('gifts').innerHTML = p.gifts.length ? p.gifts.map(g => {
+    const holder = getP(g.holderId), giver = getP(g.giverId), L = isLocked(g), t = TINTS[(g.tint || 0) % TINTS.length];
+    const flames = [0, 1, 2].map(i => `<span class="${i < g.steals ? 'on' : ''}">🔥</span>`).join('');
+    return `<article class="gift ${L ? 'locked' : ''} ${ui.flash === g.id ? 'flash' : ''} ${ui.shake === g.id ? 'shake' : ''}" style="--g1:${t[0]};--g2:${t[1]}">
+      <div class="gift-top"><div class="gift-emoji">${g.emoji}</div><div class="gift-title display">${esc(g.name)}</div><span class="stat ${L ? 'ice' : ''}">${L ? '🔒 LOCKED' : g.steals + '/3'}</span></div>
+      <div class="holder">${avatar(holder, 36)}<div><small>Abhi kiske paas</small><b>${esc(holder.name)}</b></div></div>
+      <div class="gift-meta"><span class="flames">${flames}</span><span>Giver: ${L ? `<b>${esc(giver.name)}</b>` : '<i>Secret 🤫</i>'}</span></div>
+      ${L ? `<div class="lockbar">❄️ Rishta Pakka — Locked ❄️</div>` : `<button class="btn btn-red btn-block" data-act="steal" data-id="${g.id}">🔥 Chheeno!</button>`}
+    </article>`;
+  }).join('') : `<div class="empty">🎁<br /><b class="display" style="font-size:1.3rem;color:var(--gold)">Abhi koi gift nahi khula!</b><br />Upar <b>Naya Gift Kholo</b> dabao aur party shuru karo.</div>`;
+  setTimeout(() => { ui.flash = null; ui.shake = null; }, 1300);
+
+  // log
+  const recent = p.log.slice(-7).reverse();
+  $('log').innerHTML = recent.length ? recent.map(l => `<li><span class="i">${l.i}</span><span>${esc(l.t)}</span></li>`).join('') : `<li class="logempty">Yahan live highlights aayenge… 🍿</li>`;
+}
+function changeTurn(d) {
+  const p = pool(); if (!p.players.length) return;
+  pushUndo(); p.reboundPlayerId = null; p.turnIndex = (p.turnIndex + d + p.players.length) % p.players.length; ui.ticker = ''; save(); renderBoard(); renderHeader();
+}
+
+/* ---------- unwrap ---------- */
+function openUnwrap() {
+  const p = pool(); if (!p.players.length) { toast('Pehle players add karo!', 'warn'); return; }
+  $('u-who').textContent = activeActor().name; $('u-name').value = '';
+  $('u-giver').innerHTML = `<option value="">Secret / Skip</option>` + p.players.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  $('u-suggest').innerHTML = GIFT_QUICK.map(([n, e]) => `<button type="button" data-act="quick" data-n="${esc(n)}">${e} ${esc(n)}</button>`).join('');
+  openM('m-unwrap'); setTimeout(() => $('u-name').focus(), 80);
+}
+function submitUnwrap(e) {
+  e.preventDefault(); const p = pool(), actor = activeActor();
+  const name = $('u-name').value.trim() || `Mystery Gift #${p.gifts.length + 1}`;
+  pushUndo();
+  const g = { id: uid(), name, emoji: giftEmoji(name), giverId: $('u-giver').value, holderId: actor.id, steals: 0, locked: false, tint: p.gifts.length % TINTS.length };
+  p.gifts.push(g); p.reboundPlayerId = null; p.turnIndex = (p.turnIndex + 1) % p.players.length;
+  addLog('🎁', `${actor.name} ne ${name} khola`);
+  ui.flash = g.id; save(); closeM('m-unwrap'); sfx.unwrap();
+  const line = fmt(rand(T.unwrap), { name: actor.name, gift: name });
+  toast(line); say(line);
+  renderAll();
+  if (isGameOver()) {
+    burst({ count: 120, emoji: true }); sfx.fanfare(); say('Saare gifts khul gaye! 🎉 Ab Finale dekhne ka time hai!', 20000);
+    toast('🎉 Saare gifts khul gaye! Finale ready hai!');
+  } else if (settings().story) openPitch(actor, g);
+}
+
+/* ---------- pitch ---------- */
+function openPitch(player, g) {
+  $('p-emoji').textContent = g.emoji; $('p-who').textContent = player.name; $('p-gift').textContent = g.name;
+  $('p-prompt').textContent = rand(PITCH); $('p-timer').textContent = '20'; $('p-timer').classList.remove('urgent'); $('p-bar').style.width = '100%';
+  openM('m-pitch');
+}
+function startPitch() {
+  startTimer('pitch', 20, (l, t) => {
+    $('p-timer').textContent = l; $('p-bar').style.width = (l / t * 100) + '%';
+    $('p-timer').classList.toggle('urgent', l <= 5 && l > 0); if (l <= 5 && l > 0) sfx.tick();
+  }, () => { $('p-timer').textContent = '⏰'; sfx.win(); toast('Time up! Zor se taali bajao! 👏'); burst({ count: 50 }); });
+}
+
+/* ---------- steal ---------- */
+function openSteal(giftId) {
+  const list = stealable(); if (!list.length) { toast('Abhi koi gift chheenne layak nahi hai!', 'warn'); return; }
+  $('st-who').textContent = activeActor().name;
+  const sel = $('st-select');
+  sel.innerHTML = list.map(g => `<option value="${g.id}">${g.emoji} ${esc(g.name)} — ${esc(getP(g.holderId).name)} (${g.steals}/3)</option>`).join('');
+  if (giftId && list.some(g => g.id === giftId)) sel.value = giftId;
+  const w = settings().wheel;
+  $('st-go').textContent = w ? '🎡 Chheeno & Wheel Ghumao!' : 'Confirm Steal! 🔥';
+  $('st-plain').classList.toggle('hidden', !w);
+  openM('m-steal');
+}
+function stealGo() {
+  const id = $('st-select').value; if (!id) return; closeM('m-steal');
+  if (settings().wheel) openWheel(id); else completeSteal(id, 'clean');
+}
+function stealPlain() { const id = $('st-select').value; if (!id) return; closeM('m-steal'); completeSteal(id, 'clean'); }
+
+function completeSteal(giftId, outcome) {
+  const p = pool(), g = p.gifts.find(x => x.id === giftId); if (!g) return;
+  const actor = activeActor(), victimId = g.holderId, victim = getP(victimId);
+  pushUndo();
+  const v = { thief: actor.name, victim: victim.name, gift: g.name, holder: actor.name };
+
+  if (outcome === 'shield') {
+    addLog('🛡️', `${actor.name} ne ${g.name} chheenna chaha — KAVACH! Steal fail`);
+    const line = fmt(rand(T.shield), v); toast(line); say(line); ui.shake = g.id; sfx.lock();
+    save(); renderAll(); return;
+  }
+
+  g.holderId = actor.id; g.steals += 1;
+  actor.steals = (actor.steals || 0) + 1;
+  const vp = p.players.find(x => x.id === victimId); if (vp) vp.stolenFrom = (vp.stolenFrom || 0) + 1;
+  if (outcome === 'freeze') g.locked = true;
+  const lockedNow = isLocked(g);
+  p.reboundPlayerId = victimId;
+  ui.flash = g.id;
+
+  let line, icon = '🔥';
+  if (outcome === 'chaos') {
+    const cand = p.gifts.filter(x => x.id !== g.id && !isLocked(x) && x.holderId !== actor.id && x.holderId !== victimId);
+    if (cand.length >= 2) {
+      shuffle(cand); const a = cand[0], b = cand[1], ha = a.holderId;
+      a.holderId = b.holderId; b.holderId = ha;
+      line = fmt(rand(T.chaos), { a: getP(a.holderId).name, b: getP(b.holderId).name });
+      addLog('🌪️', `${actor.name} ne ${g.name} chheena + CHAOS: ${getP(a.holderId).name} ↔ ${getP(b.holderId).name} ke gifts swap!`);
+      ui.shake = a.id; toast(line); burst({ count: 80, emoji: true });
+      setTimeout(() => say(line), 50);
+    } else {
+      toast('🌪️ Chaos ko koi nahi mila — normal steal!', 'info');
+    }
+  }
+
+  if (outcome === 'freeze') {
+    line = fmt(rand(T.freeze), v); icon = '❄️'; toast(line); sfx.lock(); burst({ count: 90 });
+    addLog('❄️', `${actor.name} ne ${victim.name} se ${g.name} chheena — FREEZE RAY, LOCKED!`);
+  } else if (lockedNow) {
+    line = fmt(rand(T.lock), v); icon = '🔒'; toast(line); sfx.lock(); burst({ count: 90 });
+    addLog('🔒', `${actor.name} ne ${victim.name} se ${g.name} chheena — 3rd steal, LOCKED!`);
+  } else if (outcome !== 'chaos') {
+    line = fmt(rand(T.steal), v); toast(line); sfx.steal();
+    addLog(outcome === 'story' ? '🎤' : outcome === 'dance' ? '💃' : '🔥', `${actor.name} ne ${victim.name} se ${g.name} chheena (${g.steals}/3)${outcome === 'story' ? ' + Story Tax' : outcome === 'dance' ? ' + Thumka Tax' : ''}`);
+  } else { sfx.steal(); if (!(p.log.length && p.log[p.log.length - 1].t.includes('CHAOS'))) addLog('🔥', `${actor.name} ne ${victim.name} se ${g.name} chheena (${g.steals}/3)`); }
+
+  save(); renderAll();
+  setTimeout(() => say(fmt(rand(T.rebound), { victim: victim.name }), 12000), 1500);
+}
+
+/* ============================================================
+   WHEEL
+   ============================================================ */
+function openWheel(giftId) {
+  const g = pool().gifts.find(x => x.id === giftId); if (!g) return;
+  ui.pending = giftId; ui.verdict = null; ui.spinning = false;
+  $('w-who').textContent = activeActor().name; $('w-gift').textContent = g.name;
+  $('w-e').textContent = '🤞'; $('w-title').textContent = 'Ghoom Raha Hai…'; $('w-desc').textContent = 'Dil thaam ke baitho!';
+  ['w-prompt', 'w-timer', 'w-taxgo', 'w-apply'].forEach(i => $(i).classList.add('hidden'));
+  drawWheel(); openM('m-wheel'); sfx.drum(); setTimeout(spinWheel, 700);
+}
+function drawWheel() {
+  const c = $('wheel'), x = c.getContext('2d'), W = c.width, cx = W / 2, R = W / 2 - 6, N = SLICES.length, arc = 2 * Math.PI / N;
+  x.clearRect(0, 0, W, W);
+  // rim
+  const rim = x.createLinearGradient(0, 0, W, W); rim.addColorStop(0, '#ffe08a'); rim.addColorStop(1, '#b7791f');
+  x.beginPath(); x.arc(cx, cx, R, 0, 7); x.fillStyle = rim; x.fill();
+  x.beginPath(); x.arc(cx, cx, R - 28, 0, 7); x.fillStyle = '#2b1a05'; x.fill();
+  for (let i = 0; i < 28; i++) {
+    const a = i / 28 * 2 * Math.PI, bx = cx + Math.cos(a) * (R - 14), by = cx + Math.sin(a) * (R - 14);
+    x.beginPath(); x.arc(bx, by, 6.5, 0, 7); x.fillStyle = (i + ui.wheelPhase) % 2 ? '#fff9ee' : '#fb7185'; x.shadowColor = x.fillStyle; x.shadowBlur = 10; x.fill(); x.shadowBlur = 0;
+  }
+  const r = R - 32;
+  SLICES.forEach((s, i) => {
+    const st = ui.wheelAngle + i * arc;
+    x.beginPath(); x.moveTo(cx, cx); x.arc(cx, cx, r, st, st + arc); x.closePath(); x.fillStyle = s.color; x.fill();
+    x.lineWidth = 4; x.strokeStyle = '#ffca45'; x.stroke();
+    x.save(); x.translate(cx, cx); x.rotate(st + arc / 2); x.textAlign = 'right'; x.textBaseline = 'middle';
+    x.fillStyle = '#fff9ee'; x.font = `700 ${W * 0.043}px Fredoka, 'Segoe UI', sans-serif`; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 4;
+    x.fillText(`${s.label} ${s.emoji}`, r - 20, 0); x.restore();
+  });
+  const hub = x.createRadialGradient(cx, cx, 4, cx, cx, 44); hub.addColorStop(0, '#ffe08a'); hub.addColorStop(1, '#b7791f');
+  x.beginPath(); x.arc(cx, cx, 44, 0, 7); x.fillStyle = hub; x.fill(); x.lineWidth = 6; x.strokeStyle = '#2b1a05'; x.stroke();
+  x.font = `${W * 0.07}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🐘', cx, cx + 3);
+}
+function sliceAt(angle) {
+  const arc = 2 * Math.PI / SLICES.length;
+  const norm = ((1.5 * Math.PI - angle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  return Math.floor(norm / arc) % SLICES.length;
+}
+function spinWheel() {
+  if (ui.spinning || ui.verdict || !ui.pending) return; ui.spinning = true;
+  const start = ui.wheelAngle, total = Math.PI * 2 * (6 + Math.random() * 3), t0 = performance.now(), dur = 4600; let lastIdx = sliceAt(start), lastPhase = 0;
+  (function tick(now) {
+    if (!$('m-wheel').classList.contains('open')) { ui.spinning = false; return; }
+    const pr = Math.min((now - t0) / dur, 1);
+    ui.wheelAngle = start + total * (1 - Math.pow(1 - pr, 4));
+    const idx = sliceAt(ui.wheelAngle); if (idx !== lastIdx) { lastIdx = idx; sfx.tick(); }
+    if (now - lastPhase > 140) { ui.wheelPhase++; lastPhase = now; }
+    drawWheel();
+    if (pr < 1) requestAnimationFrame(tick); else { ui.spinning = false; wheelDone(sliceAt(ui.wheelAngle)); }
+  })(t0);
+}
+function wheelDone(i) {
+  const s = SLICES[i]; ui.verdict = s;
+  $('w-e').textContent = s.emoji; $('w-title').textContent = s.title; $('w-desc').textContent = s.desc;
+  sfx.win(); burst({ count: 70, emoji: s.id === 'chaos' });
+  const needsTask = s.id === 'story' || s.id === 'dance';
+  if (needsTask) {
+    const bank = s.id === 'dance' ? DANCE : (isKids() ? STORY_KIDS : STORY_ADULT);
+    $('w-prompt').textContent = rand(bank); $('w-prompt').classList.remove('hidden');
+    $('w-taxgo').textContent = s.id === 'dance' ? '⏱️ 10s Timer' : '⏱️ 30s Timer'; $('w-taxgo').classList.remove('hidden');
+  }
+  $('w-apply').textContent = s.id === 'shield' ? 'Theek Hai — Naya Gift Kholunga ✅' : (needsTask ? 'Task Ho Gaya — Gift Lo ✅' : 'Board Update Karo ✅');
+  $('w-apply').classList.remove('hidden');
+}
+function taxGo() {
+  const secs = ui.verdict && ui.verdict.id === 'dance' ? 10 : 30; $('w-timer').classList.remove('hidden'); $('w-taxgo').classList.add('hidden');
+  startTimer('tax', secs, l => { $('w-timer').textContent = l; $('w-timer').classList.toggle('urgent', l <= 3 && l > 0); if (l <= 3 && l > 0) sfx.tick(); },
+    () => { $('w-timer').textContent = '⏰ Taali!'; sfx.win(); });
+}
+function wheelApply() {
+  const v = ui.verdict, id = ui.pending; if (!v || !id) return;
+  stopTimer('tax'); $('m-wheel').classList.remove('open'); ui.pending = null; ui.verdict = null;
+  completeSteal(id, v.id);
+}
+
+/* ============================================================
+   FINALE
+   ============================================================ */
+function maxBy(arr, fn) { return arr.reduce((b, x) => (!b || fn(x) > fn(b) ? x : b), null); }
+function computeAwards() {
+  const p = pool(), pl = p.players, out = [];
+  const chor = maxBy(pl, x => x.steals || 0), dukhi = maxBy(pl, x => x.stolenFrom || 0), hot = maxBy(p.gifts, g => g.steals), lock = p.gifts.find(isLocked);
+  const zen = pl.find(x => !x.steals && !x.stolenFrom && p.gifts.some(g => g.holderId === x.id));
+  const star = pl.find(x => x.id === p.star);
+  out.push(chor && chor.steals ? { e: '🦹', k: 'Chor Samrat', w: chor.name, s: `${chor.steals} baar chheena — dosti ka koi lihaaz nahi!` } : { e: '🦹', k: 'Chor Samrat', w: 'Koi nahi!', s: 'Sab shareef nikle… ya darpok? 😇' });
+  out.push(dukhi && dukhi.stolenFrom ? { e: '😭', k: 'Sabse Dukhi Aatma', w: dukhi.name, s: `${dukhi.stolenFrom} baar gift chhina. Gale lag jao!` } : { e: '😭', k: 'Sabse Dukhi Aatma', w: 'Koi nahi!', s: 'Kisi ka gift nahi chhina — kamaal!' });
+  out.push(hot && hot.steals ? { e: '🔥', k: 'Most Wanted Gift', w: hot.name, s: `${hot.steals} baar chhina gaya — ab ye celebrity hai!` } : { e: '🔥', k: 'Most Wanted Gift', w: '—', s: 'Koi gift chhina hi nahi!' });
+  out.push(lock ? { e: '💍', k: 'Rishta Pakka', w: lock.name, s: `${getP(lock.holderId).name} ke saath permanent` } : { e: '💍', k: 'Rishta Pakka', w: '—', s: 'Koi gift lock nahi hua' });
+  out.push(zen ? { e: '🧘', k: 'Shanti Master', w: zen.name, s: 'Na chheena, na chhina — pure zen!' } : { e: '🧘', k: 'Shanti Master', w: '—', s: 'Aaj sabke saath drama hua!' });
+  out.push({ e: '⭐', k: 'Aaj Ka Star', w: star ? star.name : '🎲 Lucky Draw?', s: star ? 'Mohalle ka sitara!' : 'Neeche button dabao', btn: true });
+  return out;
+}
+function renderFinale() {
+  const p = pool();
+  $('f-pool').textContent = isKids() ? 'Kids Pool ($10)' : 'Adults Pool ($20)';
+  $('f-awards').innerHTML = computeAwards().map((a, i) => `<div class="award" style="animation-delay:${i * 90}ms"><div class="e">${a.e}</div><small>${esc(a.k)}</small><b>${esc(a.w)}</b><span>${esc(a.s)}</span>${a.btn ? `<div style="margin-top:.6rem"><button class="btn btn-gold btn-sm" data-act="star">🎲 Lucky Draw</button></div>` : ''}</div>`).join('');
+  $('giverbtn').textContent = ui.revealGivers ? '🙈 Phir Chhupao' : '🕵️ Raaz Kholo: Kisne Diya?';
+  $('f-body').innerHTML = p.gifts.length ? p.gifts.map(g => {
+    const L = isLocked(g);
+    return `<tr><td><b class="display" style="color:var(--gold)">${g.emoji} ${esc(g.name)}</b></td><td><span style="display:inline-flex;align-items:center;gap:.5rem">${avatar(getP(g.holderId), 30)}<b>${esc(getP(g.holderId).name)}</b></span></td>
+    <td class="giver ${ui.revealGivers ? '' : 'blur'}">${esc(getP(g.giverId).name)}</td><td style="text-align:center;font-weight:800">${g.steals}/3</td>
+    <td style="text-align:center"><span class="tag ${L ? 'l' : 'o'}">${L ? '🔒 Locked' : 'Open'}</span></td></tr>`;
+  }).join('') : `<tr><td colspan="5" class="muted" style="text-align:center;padding:1.5rem">Abhi koi gift record nahi hua.</td></tr>`;
+  $('f-log').innerHTML = p.log.length ? p.log.slice().reverse().map(l => `<li><span class="i">${l.i}</span><span>${esc(l.t)}</span></li>`).join('') : `<li class="logempty">Abhi kuch hua hi nahi 🙈</li>`;
+}
+function copySummary() {
+  const p = pool(), lines = [`🎄🐘 White Elephant — Jacob Francis Way (${isKids() ? 'Kids $10' : 'Adults $20'})`, ''];
+  p.gifts.forEach(g => lines.push(`${g.emoji} ${g.name} → ${getP(g.holderId).name}${isLocked(g) ? ' 🔒' : ''} (${g.steals}/3 steals)`));
+  lines.push('', '🏆 Awards:'); computeAwards().filter(a => a.w && a.w !== '—' && a.w !== 'Koi nahi!' && !a.btn || (a.btn && p.star)).forEach(a => lines.push(`${a.e} ${a.k}: ${a.w}`));
+  lines.push('', 'Thank you Aarushi & Rahul for the best evening! 🎁✨');
+  const text = lines.join('\n');
+  const done = () => toast('Summary copy ho gaya! WhatsApp group mein paste karo 📲');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => legacyCopy(text, done)); else legacyCopy(text, done);
+}
+function legacyCopy(text, cb) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); cb(); }
+
+/* ============================================================
+   MISC: settings, bid, chai, reset, tv, wake lock
+   ============================================================ */
+function openSettings() {
+  const s = settings(); $('set-pool').textContent = isKids() ? 'Kids' : 'Adults';
+  $('set-wheel').checked = s.wheel; $('set-story').checked = s.story; $('set-bid').checked = s.bidding; openM('m-settings');
+}
+function applySettingsFromUI() { const s = settings(); s.wheel = $('set-wheel').checked; s.story = $('set-story').checked; s.bidding = $('set-bid').checked; save(); renderAll(); }
+function preset(k) {
+  const s = settings();
+  if (k === 'classic') Object.assign(s, { wheel: false, story: false, bidding: false }); else Object.assign(s, { wheel: true, story: true, bidding: false });
+  save(); openSettings(); renderAll(); toast(k === 'classic' ? 'Classic Mode: simple & fast 🎯' : 'Full Masala ON 🌶️🔥', 'info');
+}
+let bidAmt = 10;
+function bidReset() { stopTimer('bid'); bidAmt = 10; $('bd-amt').textContent = bidAmt; $('bd-timer').textContent = '30s'; $('bd-timer').classList.remove('urgent'); }
+function bidGo() {
+  startTimer('bid', 30, l => { $('bd-timer').textContent = l + 's'; $('bd-timer').classList.toggle('urgent', l <= 5 && l > 0); if (l <= 5 && l > 0) sfx.tick(); },
+    () => { $('bd-timer').textContent = 'TIME UP! 🔨'; sfx.win(); });
+}
+let chaiLeft = 300;
+function chaiStart(secs) {
+  startTimer('chai', secs, l => { chaiLeft = l; $('c-time').textContent = mmss(Math.max(l, 0)); }, () => { $('c-time').textContent = 'Chai Khatam!'; sfx.fanfare(); });
+}
+function confirmReset() {
+  pushUndo(); state.pools[state.activePool] = emptyPool(state.activePool, state.activePool === 'adults' ? ['Aarushi', 'Rahul'] : []);
+  ui.ticker = ''; save(); closeM('m-reset'); renderAll(); toast('Pool reset! Fresh start 🎄');
+}
+function toggleTv() {
+  state.tv = !state.tv; document.documentElement.classList.toggle('tv', state.tv); save();
+  try { if (state.tv && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); else if (!state.tv && document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  toast(state.tv ? '📺 TV Mode ON — bada text, fullscreen!' : 'TV Mode OFF', 'info');
+}
+let wake = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.screen === 'board') keepAwake(); });
+
+/* ============================================================
+   EFFECTS: confetti, snow, lights
+   ============================================================ */
+const fx = $('fx'), fctx = fx.getContext('2d'); let parts = [], fxRaf = null;
+function sizeFx() { fx.width = innerWidth; fx.height = innerHeight; }
+addEventListener('resize', sizeFx); sizeFx();
+function burst({ count = 80, emoji = false } = {}) {
+  const cols = ['#ffca45', '#fb7185', '#34d399', '#fff9ee', '#60a5fa', '#c084fc'], em = ['🎁', '✨', '🪔', '🎄', '⭐', '🐘', '🍪'];
+  for (let i = 0; i < count; i++) {
+    const side = i % 3, sx = side === 0 ? .2 : side === 1 ? .8 : .5;
+    parts.push({ x: fx.width * sx + (Math.random() - .5) * 120, y: fx.height * .55, vx: (Math.random() - .5) * 18, vy: -Math.random() * 18 - 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+      s: 7 + Math.random() * 8, c: rand(cols), life: 130 + Math.random() * 50, e: emoji && Math.random() < .35 ? rand(em) : null, sh: Math.random() < .35 ? 'c' : 'r' });
+  }
+  if (!fxRaf) fxRaf = requestAnimationFrame(fxLoop);
+}
+function fxLoop() {
+  fctx.clearRect(0, 0, fx.width, fx.height); parts = parts.filter(p => p.life > 0 && p.y < fx.height + 40);
+  parts.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += .42; p.vx *= .99; p.r += p.vr; p.life--;
+    fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.globalAlpha = Math.min(1, p.life / 40);
+    if (p.e) { fctx.font = `${p.s * 2.2}px serif`; fctx.textAlign = 'center'; fctx.fillText(p.e, 0, 0); }
+    else { fctx.fillStyle = p.c; if (p.sh === 'c') { fctx.beginPath(); fctx.arc(0, 0, p.s / 2, 0, 7); fctx.fill(); } else fctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6); }
+    fctx.restore();
+  });
+  if (parts.length) fxRaf = requestAnimationFrame(fxLoop); else { fxRaf = null; fctx.clearRect(0, 0, fx.width, fx.height); }
+}
+function initDecor() {
+  const sn = $('snow'), ch = ['❄', '✦', '•', '✧'];
+  for (let i = 0; i < 24; i++) {
+    const f = document.createElement('div'); f.className = 'flake'; f.textContent = ch[i % ch.length];
+    f.style.left = Math.random() * 100 + 'vw'; f.style.fontSize = (10 + Math.random() * 16) + 'px';
+    f.style.animationDuration = (10 + Math.random() * 14) + 's'; f.style.animationDelay = (-Math.random() * 14) + 's'; sn.appendChild(f);
+  }
+  const L = $('lights'), cols = ['#ff4d6d', '#ffca45', '#34d399', '#60a5fa', '#c084fc'], n = Math.ceil(innerWidth / 38);
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('i'); b.className = 'bulb'; b.style.left = (i / n * 100 + 1) + '%'; b.style.setProperty('--c', cols[i % cols.length]);
+    b.style.animationDelay = (-Math.random() * 2) + 's'; b.style.top = (4 + Math.sin(i * 1.3) * 2) + 'px'; L.appendChild(b);
+  }
+  $('w-slices').innerHTML = SLICES.map(s => `<div class="slice" style="--c:${s.color}"><span class="e">${s.emoji}</span><div><b>${s.title}</b><small>${s.desc}</small></div></div>`).join('');
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+const ACTIONS = {
+  screen: d => switchScreen(d.s),
+  pool: d => switchPool(d.p),
+  settings: openSettings,
+  rules: () => openM('m-rules'),
+  sound: () => { state.sound = !state.sound; save(); renderHeader(); toast(state.sound ? 'Sound ON 🔔' : 'Sound MUTE 🔕', 'info'); if (state.sound) sfx.pop(); },
+  tv: toggleTv,
+  undo,
+  resetask: () => openM('m-reset'),
+  resetgo: confirmReset,
+  close: d => closeM(d.m),
+  demo: () => { sampleNames(); startDraw(); save(); renderAll(); },
+  sample: () => { pushUndo(); sampleNames(); save(); renderAll(); toast('Sample names add ho gaye! 🏡'); },
+  draw: startDraw,
+  nextdraw: () => { if (!$('d-actions').classList.contains('hidden')) return; nextDraw(); },
+  skipdraw: () => { if ($('d-actions').classList.contains('hidden')) skipDraw(); else closeM('m-draw'); },
+  drawdone: () => { closeM('m-draw'); switchScreen('board'); say('Chalo shuru karte hain! Pehle number wale, aapki baari! 🚀', 12000); },
+  start: () => { if (pool().players.length < 2) { toast('Pehle kam se kam 2 players add karo!', 'warn'); return; } switchScreen('board'); },
+  rmplayer: d => { pushUndo(); const p = pool(); p.players = p.players.filter(x => x.id !== d.id); if (p.turnIndex >= p.players.length) p.turnIndex = 0; save(); renderAll(); },
+  unwrap: openUnwrap,
+  quick: (d, el) => { $('u-name').value = d.n; $('u-name').focus(); },
+  pitchgo: startPitch,
+  steal: d => openSteal(d.id),
+  stealgo: stealGo,
+  stealplain: stealPlain,
+  taxgo: taxGo,
+  wheelapply: wheelApply,
+  prev: () => changeTurn(-1),
+  next: () => changeTurn(1),
+  chai: () => { openM('m-chai'); chaiStart(300); },
+  chaiplus: () => chaiStart(chaiLeft + 60),
+  bid: () => { bidReset(); openM('m-bid'); },
+  bump: d => { bidAmt += Number(d.n); $('bd-amt').textContent = bidAmt; sfx.pop(); },
+  bidgo: bidGo,
+  bidreset: bidReset,
+  preset: d => preset(d.k),
+  confetti: () => { burst({ count: 140, emoji: true }); sfx.win(); },
+  copy: copySummary,
+  givers: () => { ui.revealGivers = !ui.revealGivers; if (ui.revealGivers) { burst({ count: 50 }); sfx.win(); } renderFinale(); },
+  star: () => { const p = pool(); if (!p.players.length) return; p.star = rand(p.players).id; save(); renderFinale(); burst({ count: 90, emoji: true }); sfx.fanfare(); }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACTIONS[el.dataset.act]; if (fn) { ac(); fn(el.dataset, el, e); }
+});
+$('addform').addEventListener('submit', e => {
+  e.preventDefault(); const inp = $('nameinput');
+  const names = inp.value.split(/[,\n]+/).map(s => s.trim()).filter(Boolean); if (!names.length) return;
+  pushUndo(); const n = addPlayers(names); inp.value = ''; save(); renderAll();
+  toast(n ? `${n} player(s) add ho gaye! 🎉` : 'Ye naam pehle se hai!', n ? '' : 'warn');
+});
+$('unwrapform').addEventListener('submit', submitUnwrap);
+['set-wheel', 'set-story', 'set-bid'].forEach(id => $(id).addEventListener('change', applySettingsFromUI));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const open = [...document.querySelectorAll('.modal.open')].pop(); if (open) closeM(open.id); }
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+initDecor();
+document.documentElement.classList.toggle('tv', !!state.tv);
+document.querySelectorAll('.screen').forEach(e => e.classList.remove('on'));
+$('screen-' + state.screen).classList.add('on');
+renderAll();
+setInterval(idleSay, 9000);
+</script>
+</body>
+</html>
